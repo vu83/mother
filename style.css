@@ -9,7 +9,10 @@ body {
     font-family: 'Noto Sans TC', sans-serif;
     width: 100vw;
     height: 100vh;
+    height: 100dvh; /* 支援手機動態視窗高度 */
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M30 50 Q50 20 70 50 Q80 70 50 80 Q20 70 30 50 Z" fill="none" stroke="%23ffccd5" stroke-width="2" opacity="0.5"/><path d="M40 55 Q50 35 60 55 Q65 65 50 70 Q35 65 40 55 Z" fill="none" stroke="%23ffccd5" stroke-width="2" opacity="0.5"/></svg>');
+    /* 防止手機點擊時出現藍色高光 */
+    -webkit-tap-highlight-color: transparent; 
 }
 
 .app-container { width: 100%; height: 100%; position: relative; }
@@ -22,7 +25,7 @@ body {
 .page.active { opacity: 1; pointer-events: auto; }
 
 /* 第一頁：禮物盒 */
-.gift-area { position: relative; z-index: 20; width: 200px; height: 200px; }
+.gift-area { position: relative; z-index: 20; width: 200px; height: 200px; transition: transform 0.3s; }
 .gift-box-group { position: relative; width: 100%; height: 100%; cursor: pointer; }
 .gift-base { width: 160px; height: 120px; background: #E31837; position: absolute; bottom: 0; left: 20px; border-radius: 8px; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2); }
 .gift-lid { width: 180px; height: 35px; background: #B9142D; position: absolute; top: 35px; left: 10px; border-radius: 5px; z-index: 5; transition: transform 0.6s ease, opacity 0.5s; }
@@ -31,7 +34,7 @@ body {
 .bow::before { transform: rotate(45deg); left: -15px; }
 .bow::after { transform: rotate(135deg); left: 10px; }
 
-/* ✨ 調整：字樣停在禮物盒稍微上方一點而已 */
+/* 字樣設定 */
 .celebration-text {
     position: absolute; top: 50%; left: 50%; 
     transform: translate(-50%, 0) scale(0.1);
@@ -40,11 +43,7 @@ body {
     opacity: 0; z-index: 30; white-space: nowrap; pointer-events: none;
     transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
 }
-.celebration-text.show { 
-    opacity: 1; 
-    /* 將 -220px 改為 -140px */
-    transform: translate(-50%, -140px) scale(1); 
-}
+.celebration-text.show { opacity: 1; transform: translate(-50%, -140px) scale(1); }
 
 /* 柔軟彩帶 */
 .ribbon { position: absolute; width: 10px; height: 25px; border-radius: 5px; z-index: 15; pointer-events: none; }
@@ -54,7 +53,7 @@ body {
 .fruit { position: absolute; font-size: 3.5rem; animation: heavyFall linear both; } 
 @keyframes heavyFall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(130vh) rotate(720deg); } }
 
-/* 第二頁：信封飛入 */
+/* 第二頁：信封完美分層結構 */
 .envelope-container {
     position: absolute; top: -50vh; left: -50vw; 
     transform: scale(0.2) rotate(-45deg); transition: all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 25;
@@ -70,7 +69,7 @@ body {
     z-index: 2; transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1); display: flex; justify-content: center;
     opacity: 0; visibility: hidden;
 }
-.paper-content { font-size: 1.15rem; color: #444; line-height: 1.6; text-align: center; font-weight: bold; }
+.paper-content { font-size: 1.15rem; color: #444; line-height: 1.6; text-align: center; font-weight: bold; width: 100%; }
 .envelope-front {
     position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 3;
     background-color: #e090a0; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
@@ -81,15 +80,10 @@ body {
 }
 
 .letter-open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-.letter-open .paper { 
-    opacity: 1; visibility: visible;
-    transform: translate(-50%, -50%) scale(1.0); 
-    z-index: 10; box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
-}
+.letter-open .paper { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1.0); z-index: 10; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
 
 /* 第三頁：康乃馨與影片 */
 .flower-stage { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
-
 .carnation-flower {
     position: absolute; width: 120px; height: 120px;
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="ruffle"><feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><circle cx="50" cy="50" r="45" fill="%23f8bbd0" filter="url(%23ruffle)"/><circle cx="50" cy="50" r="35" fill="%23e91e63" filter="url(%23ruffle)"/><circle cx="50" cy="50" r="22" fill="%23880e4f" filter="url(%23ruffle)"/><path d="M50 35 Q60 50 50 65 Q40 50 50 35" fill="%23f8bbd0" filter="url(%23ruffle)"/></svg>');
@@ -110,3 +104,29 @@ body {
 @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -15px); } }
 @keyframes shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 .shaking { animation: shake 0.15s infinite; }
+
+/* =========================================
+   📱 手機版專屬響應式設定 (Mobile RWD)
+   ========================================= */
+@media screen and (max-width: 600px) {
+    /* 1. 禮物盒整體微縮小，避免佔用過多畫面 */
+    .gift-area { transform: scale(0.85); }
+    
+    /* 2. 字體自動縮小，高度動態調整，確保不破圖 */
+    .celebration-text { font-size: 3.5rem; }
+    .celebration-text.show { transform: translate(-50%, -120px) scale(1); }
+    
+    /* 3. 信封在手機上等比例縮小 15%，信紙文字微調，保證全部看清楚 */
+    .envelope-container.fly-in { transform: translate(-50%, -50%) scale(0.85) rotate(0deg); }
+    .paper-content { font-size: 1rem; padding: 0 5px; }
+    
+    /* 4. 水果稍微變小，不會擋住整個手機畫面 */
+    .fruit { font-size: 2.5rem; }
+    
+    /* 5. 影片區域寬度變為滿版 (95vw)，說明文字變小 */
+    .video-center-box { width: 95vw; }
+    .video-caption { font-size: 1.1rem; padding: 5px 15px; margin-top: 15px; }
+    
+    /* 6. 箭頭微縮，位置拉高一點避免被手機底部導覽列擋住 */
+    .next-arrow { font-size: 2.5rem; bottom: 40px; }
+}
