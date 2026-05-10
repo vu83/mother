@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app-container">
+    <div id="page1" class="page active">
+        <div class="gift-area">
+            <div id="gift-box" class="gift-box-group">
+                <div class="bow"></div>
+                <div class="gift-lid"></div>
+                <div class="gift-base"></div>
+            </div>
+        </div>
+        <div id="txt-celebrate" class="celebration-text">母親節快樂！</div>
+        <div id="arrow1" class="next-arrow" onclick="goPage2()"><i class="fa-solid fa-circle-chevron-down"></i></div>
+    </div>
+
+    <div id="transition-layer"></div>
+
+    <div id="page2" class="page">
+        <div id="envelope-fly" class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div id="letter-paper" class="paper">
+                    <div class="paper-content">
+                        媽媽~我愛你💕<br><br>
+                        謝謝你愛我、保護我、照顧我，<br>
+                        希望你喜歡這份禮物~<br><br>
+                        祝你未來每一天都平平安安、<br>快快樂樂的度過💕
+                    </div>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+            </div>
+        </div>
+        <div id="arrow2" class="next-arrow" onclick="goPage3()"><i class="fa-solid fa-circle-chevron-down"></i></div>
+    </div>
+
+    <div id="page3" class="page">
+        <div id="flower-bundle" class="flower-stage"></div>
+        
+        <div id="video-wrapper" class="video-center-box">
+            <div class="vid-frame">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/88qm21pXk1I" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <p class="video-caption">嘿嘿，最近五月天跟周深合作了喔！</p>
+        </div>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
